@@ -1,0 +1,144 @@
+/* Create a new file: static/proxy.css */
+
+/* Prevent text selection */
+* {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+}
+
+/* Prevent drag and drop */
+[draggable="true"] {
+    -webkit-user-drag: none !important;
+    -khtml-user-drag: none !important;
+    -moz-user-drag: none !important;
+    -o-user-drag: none !important;
+    user-drag: none !important;
+}
+
+/* Disable image dragging */
+img, svg {
+    pointer-events: none !important;
+    -webkit-user-drag: none !important;
+    -khtml-user-drag: none !important;
+    -moz-user-drag: none !important;
+    -o-user-drag: none !important;
+    user-drag: none !important;
+}
+
+/* Prevent highlighting and copying */
+body {
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    -khtml-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+
+/* Style scrollbar to match your theme */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #131313;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #404040;
+}
+
+/* Hide print dialog elements */
+@media print {
+    body {
+        display: none !important;
+    }
+}
+
+/* Blur content when developer tools are open */
+body.dev-tools-open {
+    filter: blur(20px);
+}
+
+/* Custom selection color (in case user manages to select) */
+::selection {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+::-moz-selection {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+/* Prevent iframe interactions */
+iframe {
+    pointer-events: none !important;
+}
+
+/* Disable context menu on all elements */
+* {
+    context-menu: none !important;
+}
+
+/* Custom cursor to indicate no-copy zones */
+* {
+    cursor: default !important;
+}
+
+input, textarea, [contenteditable="true"] {
+    cursor: text !important;
+}
+
+a, button, [role="button"] {
+    cursor: pointer !important;
+}
+
+/* Hide elements when screen capturing */
+@media (display-mode: fullscreen) {
+    body {
+        visibility: hidden !important;
+    }
+}
+
+/* Override common text input behaviors */
+input, textarea {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    user-select: text !important;
+}
+
+/* Full-screen black overlay shown during suspected capture */
+.anti-capture-overlay {
+	position: fixed;
+	inset: 0;
+	background: #000 !important;
+	z-index: 2147483647; /* on top of everything */
+	pointer-events: none !important;
+	opacity: 0;
+	transition: opacity 0.05s linear;
+}
+
+/* Turn overlay fully on */
+.anti-capture-overlay.on {
+	opacity: 1;
+}
+
+/* Always black on print; also hide content */
+@media print {
+	.anti-capture-overlay {
+		opacity: 1 !important;
+	}
+	body {
+		display: none !important;
+	}
+}
